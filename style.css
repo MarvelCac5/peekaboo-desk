@@ -132,6 +132,19 @@ section {
     transform: translateX(-165px);
 }
 
+#right-drawer {
+    top: 25px;
+    right: -24px;
+    width: 220px;
+    height: 210px;
+    padding-left: 32px;
+    padding-right: 30px;
+}
+
+#right-drawer:hover {
+    transform: translateX(165px);
+}
+
 article,
 figure {
     margin: 0;
@@ -172,6 +185,20 @@ figcaption {
 }
 
 .song a {
+    display: inline-block;
+    padding: 4px 6px;
+    background: #fffdf8;
+    color: #362307;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.video {
+    margin: 8px 0 0;
+}
+
+.video a {
     display: inline-block;
     padding: 4px 6px;
     background: #fffdf8;
