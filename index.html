@@ -11,54 +11,80 @@
         <h1>our desk</h1>
         <p>I was supposed to do something different for the daily Hack Club advent calendar thing I'm doing, but i decided imma do sum else &lt;33</p>
     </header>
-    <!-- rest of your body content stays the same -->
 
- 
     <aside>
         <h2>desks</h2>
         <nav>
             <a href="index.html">desk 1</a>
-            <a href="desk2.html">desk 2 (WIP)</a>
+            <a href="desk2.html">desk 2<small>under construction (accepting chaotic submissions)</small></a>
         </nav>
     </aside>
- 
+
     <main>
         <section>
             <div class="notebook">
                 <h2>Hiya Shaya!</h2>
-                <p>hover over the drawers >:&#41; </p>
+                <p>hover or tap the drawers >:&#41;</p>
             </div>
         </section>
- 
-        <div class="drawer" id="top-drawer">
+
+        <div class="drawer" id="top-drawer" tabindex="0">
+            <button class="handle" type="button">random stuff</button>
             <article>
                 <h2>random stuff worth remembering</h2>
                 <p>ton of stuff</p>
                 <ul>
                     <li>Pardon me. Are you Aaron Burr, sir?</li>
                     <li>are you, are you, coming to the tree &gt;.&lt;</li>
+                    <li>wear a helmet! (balls of all kinds seem to be attracted to you and want to hit you all the time)</li>
+                    <li>Specal - Model UN spreadsheet</li>
+                    <li>🤏 = someone who's a little bit stupid in the head</li>
+                    <li>"ask me why"</li>
                 </ul>
             </article>
         </div>
- 
-        <div class="drawer" id="left-drawer">
+
+        <div class="drawer" id="left-drawer" tabindex="0">
+            <button class="handle" type="button">elite fake naps</button>
             <figure>
-                <img src="us.png" alt="im asleep">
+                <img src="us.jpg" alt="im asleep" onerror="this.onerror=null;this.src='us.png'">
                 <figcaption>elite fake naps</figcaption>
             </figure>
-            <p class="song"><a href="https://open.spotify.com/track/47BBI51FKFwOMlIiX6m8ya" target="_blank" rel="noopener">song?</a></p>
+            <p class="song"><a href="https://open.spotify.com/track/47BBI51FKFwOMlIiX6m8ya" target="_blank" rel="noopener">listen</a></p>
         </div>
 
-        <div class="drawer" id="right-drawer">
+        <div class="drawer" id="right-drawer" tabindex="0">
+            <button class="handle" type="button">elite real naps</button>
             <figure>
-                <img src="Shasleep.png" alt="you asleep">
+                <img src="Shasleep.jpg" alt="you asleep" onerror="this.onerror=null;this.src='Shasleep.png'">
                 <figcaption>elite real naps</figcaption>
             </figure>
-            <p class="video"><a href="https://drive.google.com/file/d/1lH20mZPziS_txf12qNrBOjp_B3_OU_qv/view?usp=sharing" target="_blank" rel="noopener">video?</a></p>
+            <p class="video"><a href="https://drive.google.com/file/d/1lH20mZPziS_txf12qNrBOjp_B3_OU_qv/view?usp=sharing" target="_blank" rel="noopener">watch clip</a></p>
         </div>
     </main>
- 
+
     <footer>
         <p>made with lots of love by caleb</p>
     </footer>
+
+    <script>
+        const drawers = document.querySelectorAll('.drawer');
+        function toggle(drawer) {
+            const opening = !drawer.classList.contains('open');
+            drawers.forEach(d => d.classList.remove('open'));
+            if (opening) drawer.classList.add('open');
+        }
+        drawers.forEach(drawer => {
+            drawer.addEventListener('click', e => {
+                if (!e.target.closest('a')) toggle(drawer);
+            });
+            drawer.addEventListener('keydown', e => {
+                if (e.target === drawer && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggle(drawer);
+                }
+            });
+        });
+    </script>
 </body>
+</html>
